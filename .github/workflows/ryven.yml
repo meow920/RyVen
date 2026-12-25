@@ -51,10 +51,46 @@ jobs:
           unzip -tq /tmp/ryven.zip
           unzip -q /tmp/ryven.zip
 
-      - name: Fix duplicate function name
+      - name: Apply RyVen updates
         run: |
-          sed -i -e 's/pub(crate) fn selection_bounds(&self) -> Option<(\[f32; 3\]/pub(crate) fn ryven_bounds(\&self) -> Option<([f32; 3]/' -e 's/let Some((_, hi)) = self\.selection_bounds()/let Some((_, hi)) = self.ryven_bounds()/' -e 's/let Some((lo, hi)) = self\.selection_bounds()/let Some((lo, hi)) = self.ryven_bounds()/' src/app.rs
-          sed -i -e 's/self\.selection_bounds()/self.ryven_bounds()/g' src/ryven_tools.rs
+          base64 -di <<'PATCH' | gunzip | patch -p1
+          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
+          PATCH
 
       - uses: dtolnay/rust-toolchain@stable
         with:
